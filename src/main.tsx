@@ -84,8 +84,8 @@ function App() {
     missing = check(3, qty);
   return (
     <div className={light ? "site light" : "site"} id="inicio">
-      <a href="#projetos" className="skip">
-        {t("Ir aos projetos", "Skip to projects")}
+      <a href="#conteudo" className="skip">
+        {t("Ir para o conteúdo", "Skip to content")}
       </a>
       <header>
         <nav className="wrap flex items-center justify-between">
@@ -119,7 +119,7 @@ function App() {
           </div>
         </nav>
       </header>
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <section className="wrap hero relative">
           <div className="art">
             <Terrain light={light} />
@@ -160,7 +160,6 @@ function App() {
         </section>
         <section className="wrap area" id="projetos">
           <div className="title">
-            <small>01 / {t("Portfólio", "Portfolio")}</small>
             <h2>{t("Projetos selecionados", "Selected projects")}</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
@@ -219,7 +218,6 @@ function App() {
         </section>
         <section className="wrap area pair" id="sobre">
           <div className="title">
-            <small>02 / {t("Sobre", "About")}</small>
             <h2>{t("Como comecei", "How I started")}</h2>
           </div>
           <div>
@@ -245,7 +243,6 @@ function App() {
         </section>
         <section className="wrap area pair" id="contato">
           <div className="title">
-            <small>03 / {t("Contato", "Contact")}</small>
             <h2>{t("Vamos conversar?", "Get in touch")}</h2>
           </div>
           <div>
@@ -295,6 +292,7 @@ function App() {
             <label>
               {t("Quantidade solicitada", "Order quantity")} · {qty}
               <input
+                name="quantity"
                 type="range"
                 min="1"
                 max="10"
@@ -324,7 +322,11 @@ function App() {
             </p>
             <label>
               {t("Valor na planilha", "Spreadsheet value")}
-              <select value={value} onChange={(e) => setValue(e.target.value)}>
+              <select
+                name="sampleResult"
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+              >
                 <option value="5,9">{en ? "5.9" : "5,9"}</option>
                 <option value="6">{en ? "6.0" : "6,0"}</option>
                 <option value="">{t("Ausente", "Missing")}</option>

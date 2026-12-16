@@ -13,3 +13,7 @@ Com Node 24 e pnpm 11, execute `pnpm install --frozen-lockfile` e `pnpm dev`. Us
 O fluxo do GitHub Actions testa e compila o site antes de publicar no GitHub Pages a cada atualização de main. O domínio personalizado é configurado nas opções de Pages do repositório.
 
 Implementado com apoio de IA.
+
+## Revisão de design
+
+Consulte as [ferramentas opcionais de design e acessibilidade](.agents/DESIGN.md) para instalar as versões usadas na revisão e executar `pnpm design:portfolio`.
