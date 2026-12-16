@@ -213,8 +213,7 @@ article {
 article:hover {
   border-color: var(--a);
 }
-h3,
-h3 a {
+h3 {
   font-size: clamp(23px, 2.2vw, 30px);
   letter-spacing: -0.045em;
   line-height: 1.22;
@@ -228,7 +227,7 @@ article p {
   margin-bottom: 18px;
 }
 .tags {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
   color: var(--alt);
 }
 .tags span {
@@ -302,16 +301,12 @@ dialog output {
   .logo {
     font-size: 28px;
   }
-  .links {
-    gap: 14px;
-  }
+
   .links a,
   .controls button {
     font-size: 13px;
   }
-  .controls {
-    gap: 10px;
-  }
+
   .controls button + button:before {
     display: none;
   }
@@ -368,16 +363,114 @@ dialog output {
     padding: 21px;
   }
 }
-@media (max-width: 380px) {
-  .links a:nth-child(2) {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   * {
     transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: enter 0.42s ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+button,
+a,
+input[type="range"] {
+  min-height: 44px;
+}
+.controls button,
+.actions a[aria-label],
+footer a,
+dialog button {
+  min-width: 44px;
+  justify-content: center;
+}
+article small {
+  color: var(--alt);
+  font-size: 11px;
+}
+.project-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  gap: 8px 18px;
+  justify-content: space-between;
+}
+.project-actions button {
+  padding: 0 14px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a) 9%, transparent);
+}
+.project-actions button:hover {
+  background: var(--a);
+  color: var(--bg);
+}
+article {
+  padding-bottom: 22px;
+}
+.actions {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+@media (max-width: 700px) {
+  .controls {
+    gap: 0;
+  }
+  nav.wrap {
+    width: 94%;
+  }
+  .actions {
+    column-gap: 10px;
+  }
+  .project-actions {
+    column-gap: 10px;
+  }
+  .project-actions button {
+    padding: 0 10px;
+  }
+  .project-actions button,
+  .project-actions a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  article {
+    padding: 20px 18px 14px;
+  }
+  .links {
+    gap: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .links a:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .project-actions button,
+  .project-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+  .primary {
+    gap: 6px;
+    padding: 12px;
+  }
+  .actions {
+    column-gap: 8px;
   }
 }
