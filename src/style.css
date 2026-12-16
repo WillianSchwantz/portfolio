@@ -525,3 +525,34 @@ article:focus-within {
 main:focus-visible {
   outline-offset: -3px;
 }
+
+.screens {
+  margin-top: 20px;
+}
+.screens a {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.screens a:hover {
+  border-color: var(--a);
+}
+.screens img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: top;
+}
+.screens span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+.role {
+  font-size: 15px;
+  margin-top: 6px;
+}

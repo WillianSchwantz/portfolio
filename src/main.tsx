@@ -38,6 +38,24 @@ function App() {
       "Willian Schwantz — " +
       t("Desenvolvedor de Software", "Software Developer");
   }, [en]);
+  const screens = [
+    {
+      file: "tela-conferencia",
+      title: t("Conferência de Pedidos", "Order Checker"),
+      alt: t(
+        "Pedido com dois itens e indicação de estoque insuficiente para um deles.",
+        "Order with two items and a stock shortage for one of them.",
+      ),
+    },
+    {
+      file: "tela-padronizador",
+      title: t("Padronizador de Planilhas", "Spreadsheet Converter"),
+      alt: t(
+        "Prévia de importação sinalizando erros de quantidade e data.",
+        "Import preview highlighting quantity and date errors.",
+      ),
+    },
+  ];
   const projects = [
     {
       title: t("Conferência de Pedidos", "Order Checker"),
@@ -70,7 +88,10 @@ function App() {
       ),
     },
     {
-      title: t("Painel Meteorológico", "Weather Dashboard"),
+      title: t(
+        "Painel Meteorológico — Região Sul",
+        "Weather Dashboard — Southern Brazil",
+      ),
       icon: CloudSun,
       repo: "Painel-Meteorol-gico-Regi-o-Sul",
       stack: ["Java", "MySQL", "Swing"],
@@ -215,28 +236,67 @@ function App() {
               </article>
             ))}
           </div>
+          <div className="screens grid md:grid-cols-2 gap-5">
+            {screens.map(({ file, title, alt }) => (
+              <a
+                key={file}
+                href={"./" + file + ".png"}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  t("Ampliar tela de ", "Enlarge screenshot of ") +
+                  title +
+                  t(" em nova aba", " in a new tab")
+                }
+              >
+                <img
+                  src={"./" + file + ".png"}
+                  width="1024"
+                  height="880"
+                  loading="lazy"
+                  alt={alt}
+                />
+                <span>
+                  {title}
+                  <ArrowUpRight size={17} />
+                </span>
+              </a>
+            ))}
+          </div>
         </section>
         <section className="wrap area pair" id="sobre">
           <div className="title">
-            <h2>{t("Como comecei", "How I started")}</h2>
+            <h2>{t("Experiência", "Experience")}</h2>
+            <strong>Central Analítica · UNISC</strong>
+            <p className="role">
+              {t("Auxiliar de Serviços Gerais", "General Services Assistant")}
+              <br />
+              {t("Julho de 2024 até o presente", "July 2024 to present")}
+            </p>
           </div>
           <div>
             <p>
               {t(
-                "Meu primeiro problema de programação no laboratório da UNISC chegou em uma planilha. Cada cliente enviava os dados das amostras de um jeito diferente, e a equipe precisava reorganizar tudo antes do cadastro.",
-                "My first coding challenge at the UNISC lab arrived in a spreadsheet. Each client sent sample data in a different format, and the team had to reorganize everything before registration.",
+                "Trabalho no recebimento de amostras de solo. Cada cliente enviava os dados das amostras de um jeito diferente, e a equipe precisava reorganizar tudo antes do cadastro.",
+                "I help register soil samples at the university lab. Each client sent sample data in a different format, and the team had to reorganize everything before registration.",
               )}
             </p>
             <p>
               {t(
-                "Comecei com macros em Excel e passei a criar aplicações web que funcionam sem internet. Hoje, cerca de cinco pessoas usam as ferramentas que desenvolvo e mantenho.",
-                "I started with Excel macros and moved on to web apps that work offline. Around five people now use the tools I build and maintain.",
+                "Comecei com macros em Excel e passei a criar aplicações web que funcionam sem internet. Também automatizei cliques e preenchimentos repetitivos no sistema do laboratório. Cerca de cinco pessoas usam essas ferramentas diariamente.",
+                "I started with Excel macros and moved on to web apps that work offline. I also automated repetitive clicks and data entry in the lab system. About five people use these tools every day.",
               )}
             </p>
             <p>
               {t(
                 "Curso Ciência da Computação na Universidade de Santa Cruz do Sul. Meu TCC foi aprovado e minha formatura está prevista para fevereiro de 2027.",
                 "I study Computer Science at Universidade de Santa Cruz do Sul. I passed my capstone project and expect to graduate in February 2027.",
+              )}
+            </p>
+            <p>
+              {t(
+                "Nos projetos mais recentes, uso assistentes de IA para escrever e revisar código. Defino as regras, tomo as decisões técnicas e valido os resultados.",
+                "In recent projects, I use AI assistants to write and review code. I define the requirements, make technical decisions and validate the results.",
               )}
             </p>
           </div>
