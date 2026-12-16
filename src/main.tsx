@@ -6,6 +6,7 @@ import {
   ArrowUp,
   Github,
   Linkedin,
+  Mail,
   Sun,
   Moon,
   X,
@@ -71,7 +72,7 @@ function App() {
       title: t("Conferência de Solo", "Soil Test Review"),
       icon: FlaskConical,
       repo: "conferencia-solo",
-      stack: ["Python", "PySide6", "SQLite", "pytest"],
+      stack: ["Python", "PySide6", "SQLite", "RPA", "pytest"],
       desc: t(
         "Meu TCC na UNISC. Sinaliza resultados de análises de solo para revisão e libera apenas os aprovados pelo químico. Mais de 300 testes automatizados.",
         "My capstone at UNISC. Flags soil test results for review and releases only those approved by the chemist. Over 300 automated tests.",
@@ -283,8 +284,8 @@ function App() {
             </p>
             <p>
               {t(
-                "Comecei com macros em Excel e passei a criar aplicações web que funcionam sem internet. Também automatizei cliques e preenchimentos repetitivos no sistema do laboratório. Cerca de cinco pessoas usam essas ferramentas diariamente.",
-                "I started with Excel macros and moved on to web apps that work offline. I also automated repetitive clicks and data entry in the lab system. About five people use these tools every day.",
+                "Comecei com macros em Excel e passei a criar aplicações web que funcionam sem internet. Também automatizei por RPA cliques e preenchimentos repetitivos no sistema do laboratório. Cerca de cinco pessoas usam essas ferramentas diariamente.",
+                "I started with Excel macros and moved on to web apps that work offline. I also used RPA to automate repetitive clicks and data entry in the lab system. About five people use these tools every day.",
               )}
             </p>
             <p>
@@ -312,9 +313,23 @@ function App() {
                 "I’m looking for a junior developer role focused on Python, APIs and process automation.",
               )}
             </p>
-            <a className="primary" href={li}>
-              LinkedIn <ArrowUpRight size={18} />
-            </a>
+            <div className="flex items-center gap-5 actions">
+              <a
+                className="primary"
+                href="mailto:willianfelipeschwantz@gmail.com"
+              >
+                <Mail size={18} />
+                {t("Enviar e-mail", "Send email")}
+              </a>
+              <a href={li}>
+                <Linkedin size={19} />
+                LinkedIn <ArrowUpRight size={17} />
+              </a>
+              <a href={gh}>
+                <Github size={19} />
+                GitHub
+              </a>
+            </div>
           </div>
         </section>
       </main>

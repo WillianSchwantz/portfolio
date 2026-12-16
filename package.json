@@ -5,8 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "design": "python -B -X utf8 .agents/skills/ui-ux-pro-max/scripts/search.py",
-    "design:portfolio": "pnpm design \"personal portfolio projects showcase\" --design-system -p WillianSchwantz -f markdown",
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests.mjs"
   },
