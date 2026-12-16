@@ -549,21 +549,19 @@ function App() {
                   className="sim-chip"
                   onClick={() => setEt02Stock(et02Stock === 3 ? 8 : 3)}
                 >
-                  {t("Saldo ET-02 no ERP:", "ERP ET-02 stock:")}{" "}
-                  <strong>{et02Stock} un.</strong>{" "}
-                  {t("(alternar 3/8)", "(toggle 3/8)")}
+                  {t(
+                    `ET-02: ${et02Stock} un. (3 ↔ 8)`,
+                    `ET-02: ${et02Stock} u. (3 ↔ 8)`,
+                  )}
                 </button>
                 <button
                   type="button"
                   className={erpOffline ? "sim-chip sim-warn" : "sim-chip"}
                   onClick={() => setErpOffline(!erpOffline)}
                 >
-                  ERP:{" "}
-                  <strong>
-                    {erpOffline
-                      ? t("Fora do ar (502)", "Offline (502)")
-                      : "Online"}
-                  </strong>
+                  {erpOffline
+                    ? t("ERP: Fora do ar (502)", "ERP: Offline (502)")
+                    : "ERP: Online"}
                 </button>
               </div>
             </div>
@@ -591,7 +589,15 @@ function App() {
               </button>
             </div>
 
-            <output aria-live="polite" className="sim-output">
+            <output
+              aria-live="polite"
+              className={
+                httpNote.startsWith("HTTP 502") ||
+                httpNote.startsWith("HTTP 409")
+                  ? "sim-output sim-output-warn"
+                  : "sim-output"
+              }
+            >
               {httpNote}
             </output>
 
@@ -812,7 +818,15 @@ function App() {
               </div>
             </div>
 
-            <output aria-live="polite" className="sim-output">
+            <output
+              aria-live="polite"
+              className={
+                !sampleTarget.canRelease ||
+                (chemistDecision === "approve" && limsMismatch)
+                  ? "sim-output sim-output-warn"
+                  : "sim-output"
+              }
+            >
               {renderSoilRpaOutcome()}
             </output>
           </div>
@@ -853,7 +867,7 @@ function App() {
 
             <textarea
               className="sim-textarea"
-              rows={4}
+              rows={5}
               aria-label={t("Entrada da planilha", "Spreadsheet input")}
               value={rawSheet}
               onChange={(e) => setRawSheet(e.target.value)}
