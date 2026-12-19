@@ -56,7 +56,10 @@ export const DEMO_ORDERS: Record<
   },
 };
 
-export function evaluateOrder(orderCode: string, et02Stock: number): EvaluatedOrder {
+export function evaluateOrder(
+  orderCode: string,
+  et02Stock: number,
+): EvaluatedOrder {
   const order = DEMO_ORDERS[orderCode];
   if (!order) throw new Error("Unknown order");
 
@@ -218,20 +221,45 @@ export interface ParsedSheetRow {
   errorEn: string;
 }
 
+// A demonstração recebe um registro por linha, inclusive com separadores entre aspas.
+function readFields(line: string, separator: string) {
+  const fields: string[] = [];
+  let value = "",
+    quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"') {
+      if (quoted && line[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else quoted = !quoted;
+    } else if (char === separator && !quoted) {
+      fields.push(value.trim());
+      value = "";
+    } else value += char;
+  }
+  fields.push(value.trim());
+  return { fields, quoted };
+}
+
+function csvCell(value: string) {
+  return /[;"]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+}
+
 export function parseAndValidateSheet(raw: string): {
   delimiter: string;
   rows: ParsedSheetRow[];
   csvPreview: string;
 } {
   const lines = raw
-    .trim()
     .split(/\r?\n/)
-    .filter((l) => l.trim().length > 0);
+    .map((line, index) => ({ line, number: index + 1 }))
+    .filter(({ line }) => line.trim().length > 0);
   if (lines.length < 2) {
     return { delimiter: ";", rows: [], csvPreview: "" };
   }
 
-  const headerLine = lines[0];
+  const headerLine = lines[0].line;
   const delimiter = headerLine.includes("\t")
     ? "\t"
     : headerLine.split(";").length >= headerLine.split(",").length
@@ -246,7 +274,7 @@ export function parseAndValidateSheet(raw: string): {
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]/g, "");
 
-  const headers = headerLine.split(delimiter).map(norm);
+  const headers = readFields(headerLine, delimiter).fields.map(norm);
   const findCol = (aliases: string[]) =>
     headers.findIndex((h) => aliases.includes(h));
 
@@ -260,7 +288,7 @@ export function parseAndValidateSheet(raw: string): {
   let seq = 1;
 
   for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split(delimiter).map((c) => c.trim());
+    const { fields: cols, quoted } = readFields(lines[i].line, delimiter);
     const rawCode = idxCode >= 0 ? (cols[idxCode] ?? "") : "";
     const rawDesc = idxDesc >= 0 ? (cols[idxDesc] ?? "") : "";
     const rawQty = idxQty >= 0 ? (cols[idxQty] ?? "") : "";
@@ -271,6 +299,10 @@ export function parseAndValidateSheet(raw: string): {
     const errsPt: string[] = [];
     const errsEn: string[] = [];
 
+    if (quoted || cols.length !== headers.length) {
+      errsPt.push("Confira as aspas e o número de colunas");
+      errsEn.push("Check quotes and column count");
+    }
     if (!code) {
       errsPt.push("Código vazio");
       errsEn.push("Blank code");
@@ -320,11 +352,13 @@ export function parseAndValidateSheet(raw: string): {
 
     const valid = errsPt.length === 0;
     if (valid) {
-      validCsvLines.push(`${seq++};${code};${desc};${qtyVal};${isoDate}`);
+      validCsvLines.push(
+        [seq++, csvCell(code), csvCell(desc), qtyVal, isoDate].join(";"),
+      );
     }
 
     rows.push({
-      line: i + 1,
+      line: lines[i].number,
       code: code || "—",
       desc: desc || "—",
       qty: qtyVal || "—",

@@ -89,12 +89,15 @@ function App() {
     document.documentElement.lang = en ? "en" : "pt-BR";
     document.title =
       "Willian Schwantz — " +
-      t("Desenvolvedor de Software", "Software Developer");
+      t(
+        "Suporte técnico, dados e automação",
+        "Technical support, data and automation",
+      );
   }, [en]);
 
   function openDemoModal(index: number) {
     setDemo(index);
-    if (index === 0) {
+    if (index === 2) {
       const initial = { ...evaluateOrder("PED-1002", 3), id: 1, key: "key-1" };
       setOrderCode("PED-1002");
       setEt02Stock(3);
@@ -109,7 +112,7 @@ function App() {
       setSoilScenario("inversion");
       setChemistDecision("repeat");
       setLimsMismatch(false);
-    } else if (index === 2) {
+    } else if (index === 0) {
       setRawSheet(SHEET_PRESETS.errors);
     }
     dialog.current?.showModal();
@@ -175,14 +178,6 @@ function App() {
 
   const screens = [
     {
-      file: "tela-conferencia",
-      title: t("Conferência de Pedidos", "Order Checker"),
-      alt: t(
-        "Pedido com dois itens e indicação de estoque insuficiente para um deles.",
-        "Order with two items and a stock shortage for one of them.",
-      ),
-    },
-    {
       file: "tela-padronizador",
       title: t("Padronizador de Planilhas", "Spreadsheet Converter"),
       alt: t(
@@ -190,17 +185,25 @@ function App() {
         "Import preview highlighting quantity and date errors.",
       ),
     },
+    {
+      file: "tela-conferencia",
+      title: t("Conferência de Pedidos", "Order Checker"),
+      alt: t(
+        "Pedido com dois itens e indicação de estoque insuficiente para um deles.",
+        "Order with two items and a stock shortage for one of them.",
+      ),
+    },
   ];
 
   const projects = [
     {
-      title: t("Conferência de Pedidos", "Order Checker"),
-      icon: PackageCheck,
-      repo: "conferencia-pedidos-api",
-      stack: ["Python", "FastAPI", "Oracle", "Docker"],
+      title: t("Padronizador de Planilhas", "Spreadsheet Converter"),
+      icon: Table2,
+      repo: "padronizador-planilhas-offline",
+      stack: ["JavaScript", "CSV", "Excel", "HTML", "CSS"],
       desc: t(
-        "Consulta um ERP simulado e identifica faltas de estoque antes da separação de um pedido. Mantém o histórico sem duplicar registros.",
-        "Checks stock against orders from a simulated ERP and flags shortages before picking. Keeps a history without duplicate records.",
+        "Mapeia colunas de planilhas, aponta erros de código, quantidade e data e gera um CSV para importação. Os dados ficam no navegador.",
+        "Maps columns, flags errors in codes, quantities and dates, and generates a CSV for import. All data stays in your browser.",
       ),
     },
     {
@@ -214,13 +217,13 @@ function App() {
       ),
     },
     {
-      title: t("Padronizador de Planilhas", "Spreadsheet Converter"),
-      icon: Table2,
-      repo: "padronizador-planilhas-offline",
-      stack: ["JavaScript", "HTML", "CSS"],
+      title: t("Conferência de Pedidos", "Order Checker"),
+      icon: PackageCheck,
+      repo: "conferencia-pedidos-api",
+      stack: ["Python", "FastAPI", "Oracle", "Docker"],
       desc: t(
-        "Transforma planilhas de diferentes formatos em um único modelo de importação. A validação acontece no navegador, sem enviar os dados a um servidor.",
-        "Converts different spreadsheets into a consistent import format. Validation happens in the browser, without uploading data to a server.",
+        "Consulta um ERP simulado e identifica faltas de estoque antes da separação de um pedido. Mantém o histórico sem duplicar registros.",
+        "Checks stock against orders from a simulated ERP and flags shortages before picking. Keeps a history without duplicate records.",
       ),
     },
     {
@@ -322,11 +325,16 @@ function App() {
               <br />
               Schwantz<span>.</span>
             </h1>
-            <h2>{t("Desenvolvedor de Software", "Software Developer")}</h2>
+            <h2>
+              {t(
+                "Suporte técnico, dados e automação",
+                "Technical support, data and automation",
+              )}
+            </h2>
             <p>
               {t(
-                "Desenvolvo automações e APIs em Python. Na UNISC, criei ferramentas que a equipe do laboratório usa todos os dias para cadastrar amostras.",
-                "I build automations and APIs in Python. At UNISC, I built tools the lab team uses every day to register samples.",
+                "Na UNISC, ajudo a equipe do laboratório a resolver erros de importação. Criei ferramentas que transformam planilhas de clientes em arquivos prontos para o cadastro de amostras.",
+                "At UNISC, I help the lab team troubleshoot data imports. I built tools that turn client spreadsheets into files ready for sample registration.",
               )}
             </p>
             <div className="flex items-center gap-5 actions">
@@ -358,9 +366,9 @@ function App() {
                   <small>
                     {
                       [
-                        t("API REST", "REST API"),
-                        t("TCC · Desktop", "Capstone · Desktop"),
                         t("Web offline", "Offline web"),
+                        t("TCC · Desktop", "Capstone · Desktop"),
+                        t("API REST", "REST API"),
                         t("Visualização", "Visualization"),
                       ][i]
                     }
@@ -431,7 +439,10 @@ function App() {
             <h2>{t("Experiência", "Experience")}</h2>
             <strong>Central Analítica · UNISC</strong>
             <p className="role">
-              {t("Auxiliar de Serviços Gerais", "General Services Assistant")}
+              {t(
+                "Auxiliar de Serviços Gerais (Suporte Técnico e Automação de Processos)",
+                "General Services Assistant (Technical Support and Process Automation)",
+              )}
               <br />
               {t("Julho de 2024 até o presente", "July 2024 to present")}
             </p>
@@ -439,8 +450,8 @@ function App() {
           <div>
             <p>
               {t(
-                "Trabalho no recebimento de amostras de solo. Cada cliente enviava os dados das amostras de um jeito diferente, e a equipe precisava reorganizar tudo antes do cadastro.",
-                "I help register soil samples at the university lab. Each client sent sample data in a different format, and the team had to reorganize everything before registration.",
+                "No recebimento de amostras de solo, oriento os colegas no uso do QualiLIMS e investigo falhas de importação. Quando um cliente muda o formato da planilha, ajusto o mapeamento das colunas e confiro os dados com a equipe.",
+                "I help colleagues use QualiLIMS to register soil samples and troubleshoot import errors. When clients change spreadsheet layouts, I update the column mapping and check the data with the team.",
               )}
             </p>
             <p>
@@ -451,8 +462,8 @@ function App() {
             </p>
             <p>
               {t(
-                "Curso Ciência da Computação na Universidade de Santa Cruz do Sul. Meu TCC foi aprovado e minha formatura está prevista para fevereiro de 2027.",
-                "I study Computer Science at Universidade de Santa Cruz do Sul. I passed my capstone project and expect to graduate in February 2027.",
+                "Antes da UNISC, atendi clientes no comércio e na indústria, pessoalmente e por telefone. Hoje curso Ciência da Computação na Universidade de Santa Cruz do Sul. Meu TCC foi aprovado e minha formatura está prevista para fevereiro de 2027.",
+                "Before joining UNISC, I worked in customer service in retail and manufacturing, both in person and by phone. I study Computer Science at Universidade de Santa Cruz do Sul. I passed my capstone project and expect to graduate in February 2027.",
               )}
             </p>
             <p>
@@ -470,8 +481,8 @@ function App() {
           <div>
             <p>
               {t(
-                "Busco uma oportunidade como desenvolvedor júnior, com foco em Python, APIs e automação de processos.",
-                "I’m looking for a junior developer role focused on Python, APIs and process automation.",
+                "Busco uma oportunidade júnior em suporte técnico, implantação de sistemas, migração de dados ou desenvolvimento de software. Moro em Santa Cruz do Sul, RS.",
+                "I’m based in Santa Cruz do Sul, Brazil, and looking for a junior role in technical support, systems implementation, data migration or software development.",
               )}
             </p>
             <div className="flex items-center gap-5 actions">
@@ -519,7 +530,7 @@ function App() {
         </div>
         <h3 id="demoHeading">{projects[demo].title}</h3>
 
-        {demo === 0 && (
+        {demo === 2 && (
           <div className="sim-box">
             <p className="sim-lead">
               {t(
@@ -572,16 +583,9 @@ function App() {
                 className="sim-btn-primary"
                 onClick={runNewConference}
               >
-                {t(
-                  "Conferir pedido (nova chave)",
-                  "Check order (new key)",
-                )}
+                {t("Conferir pedido (nova chave)", "Check order (new key)")}
               </button>
-              <button
-                type="button"
-                className="sim-btn"
-                onClick={repeatLastKey}
-              >
+              <button type="button" className="sim-btn" onClick={repeatLastKey}>
                 {t(
                   `Repetir última chave (${history[0]?.key ?? "key-1"})`,
                   `Replay last key (${history[0]?.key ?? "key-1"})`,
@@ -752,7 +756,9 @@ function App() {
             </div>
 
             <div className="sim-reason">
-              <strong>{t("Diagnóstico de 104102/26:", "104102/26 diagnosis:")}</strong>{" "}
+              <strong>
+                {t("Diagnóstico de 104102/26:", "104102/26 diagnosis:")}
+              </strong>{" "}
               {en ? sampleTarget.reasonEn : sampleTarget.reasonPt}
               {sampleTarget.group &&
                 t(
@@ -785,10 +791,7 @@ function App() {
                     )}
                   </option>
                   <option value="approve">
-                    {t(
-                      "Aprovar amostra mesmo assim",
-                      "Approve sample anyway",
-                    )}
+                    {t("Aprovar amostra mesmo assim", "Approve sample anyway")}
                   </option>
                   <option value="unset">
                     {t("Ainda não conferida", "Not reviewed yet")}
@@ -832,12 +835,12 @@ function App() {
           </div>
         )}
 
-        {demo === 2 && (
+        {demo === 0 && (
           <div className="sim-box">
             <p className="sim-lead">
               {t(
-                "Edite ou troque o layout abaixo: o conversor detecta o separador (; , ou TAB do Excel), mapeia sinônimos de colunas e exporta apenas as linhas válidas.",
-                "Edit or switch the layout below: the converter auto-detects the delimiter (; , or Excel TAB), maps column aliases, and exports only valid rows.",
+                "Edite ou troque o layout abaixo: o conversor detecta o separador (; , ou TAB do Excel), mapeia sinônimos de colunas e mostra apenas as linhas válidas na prévia do CSV.",
+                "Edit or switch the layout below: the converter auto-detects the delimiter (; , or Excel TAB), maps column aliases, and previews valid CSV rows only.",
               )}
             </p>
 
@@ -854,7 +857,10 @@ function App() {
                 className="sim-chip"
                 onClick={() => setRawSheet(SHEET_PRESETS.inverted)}
               >
-                {t("Colado do Excel (TAB invertido)", "Excel paste (inverted TAB)")}
+                {t(
+                  "Colado do Excel (TAB invertido)",
+                  "Excel paste (inverted TAB)",
+                )}
               </button>
               <button
                 type="button"
@@ -913,8 +919,8 @@ function App() {
             <div className="sim-csv">
               <small>
                 {t(
-                  "Saída padronizada gerada (apenas linhas aprovadas, UTF-8 + BOM):",
-                  "Standardized output generated (valid rows only, UTF-8 + BOM):",
+                  "Prévia do CSV com as linhas válidas",
+                  "CSV preview with valid rows",
                 )}
               </small>
               <pre>{parsedSheet.csvPreview}</pre>
@@ -923,7 +929,10 @@ function App() {
         )}
 
         <a href={gh + "/" + projects[demo].repo} className="sim-repo-link">
-          {t("Ver repositório completo no GitHub", "View full repository on GitHub")}{" "}
+          {t(
+            "Ver repositório completo no GitHub",
+            "View full repository on GitHub",
+          )}{" "}
           <ArrowUpRight size={18} />
         </a>
       </dialog>

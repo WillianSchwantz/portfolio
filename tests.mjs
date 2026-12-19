@@ -55,3 +55,12 @@ test("Padronizador de Planilhas: mapeia colunas invertidas e barra data 31/02", 
   assert.match(res.csvPreview, /1;CX-104;Luva M;15;2027-09-18/);
   assert.doesNotMatch(res.csvPreview, /SR-210/);
 });
+
+test("Preserva campos entre aspas, identifica a linha original e rejeita colunas extras", () => {
+  const result = parseAndValidateSheet(
+    'SKU,Produto,Quantidade,Data\n\nL1,"Luva, azul; M",2,01/05/2027\nA,B,3,01/05/2027,extra',
+  );
+  assert.equal(result.rows[0].line, 3);
+  assert.equal(result.rows[1].valid, false);
+  assert.match(result.csvPreview, /L1;"Luva, azul; M";2;2027-05-01/);
+});
